@@ -1,0 +1,6 @@
+asset_id,hostname,os,site,status
+EFS-DEMO-001,pc-demo-01,Windows 11,Besancon,active
+EFS-DEMO-002,pc-demo-02,Windows 10,Besancon,maintenance
+EFS-DEMO-003,mac-demo-01,macOS,Besancon,active
+EFS-DEMO-004,linux-demo-01,Ubuntu,Remote,active
+EFS-DEMO-005,pc-demo-03,Windows 11,Remote,active

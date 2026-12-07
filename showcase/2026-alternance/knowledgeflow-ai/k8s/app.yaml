@@ -1,0 +1,51 @@
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: knowledgeflow-data
+spec:
+  accessModes: [ReadWriteOnce]
+  resources:
+    requests:
+      storage: 1Gi
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: knowledgeflow
+spec:
+  replicas: 1
+  strategy:
+    type: Recreate
+  selector:
+    matchLabels: {app: knowledgeflow}
+  template:
+    metadata:
+      labels: {app: knowledgeflow}
+    spec:
+      securityContext:
+        fsGroup: 1000
+      containers:
+      - name: backend
+        image: knowledgeflow-backend:local
+        imagePullPolicy: IfNotPresent
+        ports: [{containerPort: 8000}]
+        env:
+        - name: JWT_SECRET
+          valueFrom:
+            secretKeyRef: {name: knowledgeflow-secret, key: jwt}
+        - name: OLLAMA_URL
+          value: http://ollama:11434
+        readinessProbe:
+          httpGet: {path: /health, port: 8000}
+        volumeMounts: [{name: data, mountPath: /data}]
+      volumes:
+      - name: data
+        persistentVolumeClaim: {claimName: knowledgeflow-data}
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: knowledgeflow
+spec:
+  selector: {app: knowledgeflow}
+  ports: [{port: 8000, targetPort: 8000}]

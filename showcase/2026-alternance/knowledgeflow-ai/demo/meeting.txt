@@ -1,0 +1,2 @@
+TRANSCRIPTION FICTIVE — démonstration
+L'équipe décide de livrer la version de démonstration vendredi. Camille prépare la recette jeudi. Alex vérifie les logs et documente les incidents avant la livraison. La migration des données est reportée à la semaine suivante.

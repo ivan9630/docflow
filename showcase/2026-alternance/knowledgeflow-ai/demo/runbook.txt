@@ -1,0 +1,2 @@
+DOCUMENT FICTIF — démonstration
+Procédure de livraison : le développeur ouvre une pull request. Deux validations sont requises avant fusion. Les tests automatisés doivent réussir. En cas d'incident critique après déploiement, le responsable technique déclenche le rollback vers la version précédente. Le suivi est documenté dans le ticket d'incident.

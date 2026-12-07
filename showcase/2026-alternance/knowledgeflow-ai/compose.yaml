@@ -1,0 +1,15 @@
+services:
+  backend:
+    build: ./backend
+    environment:
+      JWT_SECRET: ${JWT_SECRET:?Set JWT_SECRET in .env}
+      OLLAMA_URL: http://host.docker.internal:11434
+      RETRIEVAL_MODE: ${RETRIEVAL_MODE:-lexical}
+    extra_hosts: ["host.docker.internal:host-gateway"]
+    volumes: ["knowledge:/data"]
+  frontend:
+    build: ./frontend
+    ports: ["127.0.0.1:8080:80"]
+    depends_on: [backend]
+volumes:
+  knowledge:

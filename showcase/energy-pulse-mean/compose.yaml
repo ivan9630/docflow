@@ -1,0 +1,9 @@
+services:
+  mongo:
+    image: mongo:7
+    ports:
+      - "127.0.0.1:27017:27017"
+    volumes:
+      - energy_data:/data/db
+volumes:
+  energy_data:

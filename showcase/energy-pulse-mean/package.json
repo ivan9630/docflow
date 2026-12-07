@@ -1,0 +1,28 @@
+{
+  "name": "energy-pulse-mean",
+  "private": true,
+  "scripts": {
+    "start": "ng serve --proxy-config proxy.json",
+    "build": "ng build",
+    "api": "node server/index.mjs",
+    "seed": "node server/seed.mjs",
+    "test": "node --test server/validation.test.mjs"
+  },
+  "dependencies": {
+    "@angular/core": "^19.2.0",
+    "@angular/common": "^19.2.0",
+    "@angular/compiler": "^19.2.0",
+    "@angular/platform-browser": "^19.2.0",
+    "@angular/forms": "^19.2.0",
+    "rxjs": "^7.8.1",
+    "zone.js": "~0.15.0",
+    "express": "^4.21.2",
+    "mongoose": "^8.12.0"
+  },
+  "devDependencies": {
+    "@angular/cli": "^19.2.0",
+    "@angular-devkit/build-angular": "^19.2.0",
+    "@angular/compiler-cli": "^19.2.0",
+    "typescript": "~5.7.3"
+  }
+}
